@@ -11,137 +11,125 @@ import Featuredproducts from "./Featuredproducts";
 import GetDiscount from "./GetDiscount";
 import MostPopularProducts from "./MostPopularProducts";
 import JustArrived from "./JustArrived";
+import OurRecentBlog from "./OurRecentBlog";
+import DownloadOrganicApp from "./DownloadOrganicApp";
+import PeopleAreLooking from "./PeopleAreLooking";
+import PromotionalSection from "./PromotionalSection";
+import FreeDeliverySection from "./FreeDeliverySection";
+import Footer from "./Footer";
 
 
 const Dashboard = () => {
   return (
     <div className="bg-white min-h-[70px]">
-      <div className="navbar bg-white shadow-md px-6 py-2">
-        {/* Navbar Start */}
-        <div className="navbar-start flex items-center gap-3">
-          <h1 className="text-2xl font-bold text-green-700">SmartCraft</h1>
+      <div className="navbar bg-white shadow-md px-4 py-3 flex flex-wrap items-center justify-between">
 
-          {/* Dropdown Menu */}
-          <SidebarFlowbite/>
-         {/* <BurgerMenu/> */}
-        </div>
-        {/* Navbar Start End */}
+  {/* LEFT — LOGO + BURGER */}
+  <div className="flex items-center gap-3 w-full md:w-auto">
+    <h1 className="text-2xl font-bold text-green-700">SmartCraft</h1>
 
-        {/* Navbar Center */}
-        <div className="navbar-center">
-          {/* Search + Category Box */}
-          <div className="flex items-center bg-gray-50 rounded-full px-3 py-1.5 shadow-sm gap-2 border border-green-700">
-            {/* Category Select */}
-            <select className="select select-bordered select-sm bg-gray-50 border-none focus:outline-none text-green-700">
-              <option disabled selected className="text-green-700">
-                All Category
-              </option>
-              <option>Handmade</option>
-              <option>Decor</option>
-              <option>Jewelry</option>
-              <option>Clothing</option>
-              <option>Craft Supplies</option>
-            </select>
+    {/* Burger only on mobile */}
+    <div className="md:hidden">
+      <SidebarFlowbite />
+    </div>
+  </div>
 
-            {/* Search Input */}
-            <input
-              type="text"
-              placeholder="Search for more than 20,000 products"
-              className="input input-sm bg-white border border-green-700 focus:outline-none rounded-full px-4 w-72 text-black"
-            />
+  {/* CENTER — SEARCH BAR (Always stays centered on Desktop) */}
+  <div className="w-full md:w-auto flex justify-center order-3 md:order-none mt-3 md:mt-0">
+    <div className="flex items-center bg-gray-50 rounded-full px-3 py-1.5 shadow-sm gap-2 border border-green-700 w-full max-w-xl">
+      
+      {/* Hidden on mobile */}
+      <select className="select select-sm bg-gray-50 border-none text-green-700 hidden md:block">
+        <option disabled selected>All Category</option>
+        <option>Handmade</option>
+        <option>Decor</option>
+        <option>Jewelry</option>
+      </select>
 
-            {/* Search Icon */}
-            <button className="btn btn-circle btn-sm bg-white border border-green-700 hover:bg-gray-100">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4 text-gray-600"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
-              </svg>
-            </button>
-          </div>
-          <div className="navbar bg-white ">
- 
-  <div className="flex-none">
-    <ul className="menu menu-horizontal px-6 text-green-700">
+      <input
+        type="text"
+        placeholder="Search for more than 20,000"
+        className="input input-sm bg-white border border-green-700 rounded-full px-4 w-full"
+      />
+
+      <button className="btn btn-circle btn-sm bg-white border border-green-700 hover:bg-gray-100">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-green-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  {/* RIGHT — MENU + ICONS */}
+  <div className="flex items-center gap-5 w-full md:w-auto justify-end mt-3 md:mt-0">
+
+    {/* Desktop menu only */}
+    <ul className="menu menu-horizontal px-1 text-green-700 hidden md:flex">
       <li><a>Home</a></li>
+
       <li>
         <details>
           <summary>Pages</summary>
-          <ul className="bg-black text-green-700 rounded-t-none p-10 border-green-700">
+          <ul className="bg-gray-100 text-green-700 p-5 rounded">
             <li><a>ABOUT US</a></li>
             <li><a>SHOP</a></li>
-               <li><a>SINGLE PRODUCT</a></li>
+            <li><a>SINGLE PRODUCT</a></li>
             <li><a>CART</a></li>
-               <li><a>CHECKOUT</a></li>
-            <li><a>BLOG</a></li>
-               <li><a>SINGLE POST</a></li>
-            <li><a>CONTACT</a></li>
-               <li><a>THANK YOU</a></li>
-            <li><a>MY ACCOUNT</a></li>   <li><a>ABOUT US</a></li>
-            <li><a>404 ERROR</a></li>
+            <li><a>CHECKOUT</a></li>
           </ul>
         </details>
       </li>
     </ul>
-  </div>
-</div>
-        </div>
-        {/* Navbar Center End */}
 
-        {/* Navbar End */}
-        <div className="navbar-end flex gap-3">
-          <button className="btn btn-ghost btn-circle text-green-700 hover:bg-gray-100">
-            <FaRegUserCircle className="h-5 w-5"/>
-        
-         
-           
-          </button>
+    {/* Icons */}
+    <button className="btn btn-ghost btn-circle text-green-700"><FaRegUserCircle className="h-5 w-5" /></button>
+    <button className="btn btn-ghost btn-circle text-green-700"><CiSaveDown2 className="h-5 w-5" /></button>
+    
+    <button className="btn btn-ghost btn-circle text-green-700">
+      <div className="indicator">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none"
+          viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
+            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        </svg>
 
-           <button className="btn btn-ghost btn-circle  text-green-700 hover:bg-gray-100 ">
-            
-            <CiSaveDown2 className="h-5 w-5"/>
-           
-          </button>
-
-          <button className="btn btn-ghost btn-circle text-green-700 hover:bg-gray-100">
-            <div className="indicator">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-                />
-              </svg>
-              <span className="badge badge-xs badge-primary indicator-item"></span>
-            </div>
-          </button>
-        </div>
-        {/* Navbar End End */}
+        <span className="badge badge-xs badge-primary indicator-item"></span>
       </div>
+    </button>
+  </div>
+
+</div>
+
       <CarouselSlider/>
-      <CategorySection/>
+    <div className="my-10">
+        <CategorySection/>
+    </div>
       <BestSellingProduct/>
-      <DiscountSection/>
+
+      <div className="my-10">
+       <DiscountSection/>
+    </div>
+      
       <Featuredproducts/>
-      <GetDiscount/>
-      <MostPopularProducts/>
-      <JustArrived/>
+
+      <div className="my-10">
+        <GetDiscount/>
+    </div>
+     <div className="mb-10">
+         <MostPopularProducts/>
+    </div>
+     
+      
+        <JustArrived/>
+        <OurRecentBlog/>
+        <DownloadOrganicApp/>
+    <PeopleAreLooking/>
+    <PromotionalSection/>
+    <FreeDeliverySection/>
+    <hr/>
+    <Footer/>
+      
     </div>
 
 
